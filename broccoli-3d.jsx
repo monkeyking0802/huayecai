@@ -77,7 +77,17 @@ function Broccoli3D({ size = 480 }) {
       targetRotY = mouseX * 0.6;
       targetRotX = mouseY * 0.3;
     };
+    const onTouch = (e) => {
+      if (e.touches.length === 0) return;
+      const t = e.touches[0];
+      mouseX = (t.clientX / window.innerWidth) * 2 - 1;
+      mouseY = (t.clientY / window.innerHeight) * 2 - 1;
+      targetRotY = mouseX * 0.6;
+      targetRotX = mouseY * 0.3;
+    };
     window.addEventListener('mousemove', onMove);
+    window.addEventListener('touchmove', onTouch);
+    window.addEventListener('touchstart', onTouch);
 
     let raf;
     let t0 = performance.now();
@@ -111,6 +121,8 @@ function Broccoli3D({ size = 480 }) {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('touchmove', onTouch);
+      window.removeEventListener('touchstart', onTouch);
       window.removeEventListener('resize', onResize);
       renderer.dispose();
       mount.removeChild(renderer.domElement);

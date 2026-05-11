@@ -151,7 +151,7 @@ function VerticalCarousel({ photos, accent, fg, bg, setCursor, onPhotoClick }) {
     </div>
   );
   return (
-    <div style={{ padding:'0 32px', position:'relative' }}
+    <div className="vertical-carousel" style={{ padding:'0 32px', position:'relative' }}
       onMouseEnter={() => { setPaused(true);  setCursor(c=>({...c,mode:'pause'})); }}
       onMouseLeave={() => { setPaused(false); setCursor(c=>({...c,mode:'default'})); }}
     >
@@ -196,7 +196,7 @@ function FilmPlayer({ accent, fg, bg, lang, playing, setPlaying, progress, durat
   const timeStr = fmtTime(progress / 100 * duration);
   const durStr  = duration ? fmtTime(duration) : '--:--';
   return (
-    <div style={{ marginTop:28,borderTop:`1px solid ${fg}15`,paddingTop:18 }}>
+    <div className="film-player" style={{ marginTop:28,borderTop:`1px solid ${fg}15`,paddingTop:18 }}>
 
       {/* ── Collapsed row ── */}
       <div onClick={()=>setExpanded(e=>!e)} style={{ display:'flex',alignItems:'center',gap:14,cursor:'none',userSelect:'none' }}>
@@ -310,17 +310,17 @@ function HomePage({ lang, scrollY, setCursor, navigateTo, accent, fg, bg, audioP
           </div>
           <span>{t('滚动 ↓','SCROLL ↓')}</span>
         </div>
-        <div style={{ position:'absolute', right:'4%', top:'50%', transform:'translateY(-50%)', width:'40vw', maxWidth:600, height:'70vh', maxHeight:700, pointerEvents:'none', opacity:0.95 }}>
+        <div className="home-broccoli-wrap" style={{ position:'absolute', right:'4%', top:'50%', transform:'translateY(-50%)', width:'40vw', maxWidth:600, height:'70vh', maxHeight:700, pointerEvents:'none', opacity:0.95 }}>
           <Broccoli3D />
         </div>
         <div style={{ marginTop:'auto', position:'relative', zIndex:2 }}>
-          <div style={{ fontSize:'clamp(80px,14vw,220px)', lineHeight:0.82, fontWeight:800, letterSpacing:'-0.05em' }}>
+          <div className="home-hero-title" style={{ fontSize:'clamp(80px,14vw,220px)', lineHeight:0.82, fontWeight:800, letterSpacing:'-0.05em' }}>
             <MouseWarpText text={t('侯雨超','HOU YUCHAO')} fontSize="inherit" color={fg} weight={800} intensity={t('侯雨超','HOU YUCHAO').length>5?18:30} />
           </div>
           <div style={{ fontSize:'clamp(80px,14vw,220px)', lineHeight:0.82, fontWeight:200, letterSpacing:'-0.05em', color:accent, fontStyle:'italic' }}>
             <MouseWarpText text={t('又叫花椰菜.','aka broccoli.')} fontSize="inherit" color={accent} weight={200} italic intensity={20} />
           </div>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:24, marginTop:60, fontFamily:'"JetBrains Mono",monospace', fontSize:11, letterSpacing:'0.06em', textTransform:'uppercase', maxWidth:920 }}>
+          <div className="home-info-grid" style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:24, marginTop:60, fontFamily:'"JetBrains Mono",monospace', fontSize:11, letterSpacing:'0.06em', textTransform:'uppercase', maxWidth:920 }}>
             {[[t('身份','IS'),t('计算机大二学生','CS SOPHOMORE')],[t('地点','IN'),t('长治学院 / 山西','CHANGZHI U / SHANXI')],[t('状态','STATUS'),<span style={{color:accent}}>● {t('在读 / 在做','STUDYING / MAKING')}</span>],[t('寻找','SEEKING'),t('好奇的合作者','CURIOUS COLLABORATORS')]].map(([k,v],i) => (
               <div key={i}><div style={{opacity:0.4,marginBottom:6}}>* {k}</div><div>{v}</div></div>
             ))}
@@ -372,7 +372,7 @@ function AboutPage({ lang, accent, fg, bg }) {
         §02 — <Scrambled text={t('关于','ABOUT')} duration={800} />
       </RevealBlock>
 
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 2fr', gap:60 }}>
+      <div className="about-grid" style={{ display:'grid', gridTemplateColumns:'1fr 2fr', gap:60 }}>
         {/* left */}
         <div>
           <RevealWords tag="h1" delay={0.1} style={{ fontSize:'clamp(64px,10vw,120px)', fontWeight:800, letterSpacing:'-0.05em', lineHeight:0.85, margin:'0 0 48px' }}>
@@ -500,7 +500,7 @@ function WorkPage({ lang, setCursor, accent, fg, bg }) {
         const isOpen = openWork === i;
         return (
           <div key={i} style={{ borderTop:`1px solid ${fg}22` }}>
-            <div onClick={()=>setOpenWork(isOpen?null:i)}
+            <div className="work-row" onClick={()=>setOpenWork(isOpen?null:i)}
               onMouseEnter={()=>{ setCursor(c=>({...c,mode:'view'})); setHoveredWork(i); }}
               onMouseLeave={()=>{ setCursor(c=>({...c,mode:'default'})); setHoveredWork(null); }}
               style={{ display:'grid', gridTemplateColumns:'80px 1fr 200px 100px', alignItems:'center', gap:32, padding:'32px', transition:'background 0.3s,color 0.3s,box-shadow 0.2s', background:isOpen?accent:'transparent', color:isOpen?bg:fg, cursor:'none', boxShadow:isOpen?`inset 4px 0 0 ${bg}`:hoveredWork===i?`inset 4px 0 0 ${accent}`:`inset 4px 0 0 transparent` }}>
@@ -589,7 +589,7 @@ function PhotosPage({ lang, setCursor, accent, fg, bg }) {
   }, [lightbox]);
 
   return (
-    <div style={{ minHeight:'100vh', padding:'140px 0 100px' }}>
+    <div className="photos-carousel-wrap" style={{ minHeight:'100vh', padding:'140px 0 100px' }}>
       <div style={{ padding:'0 32px', marginBottom:60 }}>
         <RevealBlock tag="div" delay={0} style={{ fontFamily:'"JetBrains Mono",monospace', fontSize:11, letterSpacing:'0.1em', textTransform:'uppercase', opacity:0.5, marginBottom:16 }}>
           §03 — {t('影像 / IMAGES','IMAGES')}
@@ -665,7 +665,7 @@ function ContactPage({ lang, setCursor, accent, fg, bg }) {
            "Email is best — I read every one. Social works too, but email feels more intentional.")}
       </RevealBlock>
 
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(2,1fr)', borderTop:`1px solid ${fg}22` }}>
+      <div className="contact-grid" style={{ display:'grid', gridTemplateColumns:'repeat(2,1fr)', borderTop:`1px solid ${fg}22` }}>
         {[['EMAIL','1503446470@163.com','mailto:15034464670@163.com'],['WECHAT','15034464670','#'],['GITHUB','@houyuchao','#'],['INSTAGRAM','@broccoli.cz','#']].map(([k,v,h],i) => (
           <RevealBlock key={i} tag="a" href={h} delay={0.65 + i * 0.1}
             onMouseEnter={()=>setCursor(c=>({...c,mode:'view'}))} onMouseLeave={()=>setCursor(c=>({...c,mode:'default'}))}
@@ -751,7 +751,7 @@ function Terminal({ lang, accent, fg, bg }) {
     setLines(next);
   };
   return (
-    <div onClick={()=>inputRef.current&&inputRef.current.focus()} style={{ border:`1px solid ${fg}22`, padding:24, fontFamily:'"JetBrains Mono",monospace', fontSize:13, minHeight:240, cursor:'none' }}>
+    <div className="terminal" onClick={()=>inputRef.current&&inputRef.current.focus()} style={{ border:`1px solid ${fg}22`, padding:24, fontFamily:'"JetBrains Mono",monospace', fontSize:13, minHeight:240, cursor:'none' }}>
       <div style={{ display:'flex', justifyContent:'space-between', marginBottom:16, paddingBottom:12, borderBottom:`1px solid ${fg}22`, fontSize:10, letterSpacing:'0.1em', textTransform:'uppercase', opacity:0.5 }}>
         <span>● broccoli.shell — {t('点这里输入命令','click to type a command')}</span><span>v1.0.3</span>
       </div>
@@ -838,13 +838,13 @@ function MainSite() {
   const cursorLabel = cursor.mode==='view'?t('展开','OPEN'):cursor.mode==='pause'?'PAUSE':'';
 
   return (
-    <div style={{ color:fg, fontFamily:'"Inter","PingFang SC",-apple-system,sans-serif', minHeight:'100vh', cursor:'none' }}>
+    <div className="site-root" style={{ color:fg, fontFamily:'"Inter","PingFang SC",-apple-system,sans-serif', minHeight:'100vh', cursor:'none' }}>
       {!loaded && <LoadingScreen onDone={()=>setLoaded(true)} />}
       <DynamicBackground />
       <div style={{ position:'fixed',inset:0,zIndex:1,pointerEvents:'none',background:'repeating-linear-gradient(0deg,rgba(255,255,255,0.018) 0px,rgba(255,255,255,0.018) 1px,transparent 1px,transparent 3px)' }} />
 
       {/* Cursor */}
-      <div style={{ position:'fixed',left:0,top:0,zIndex:200,pointerEvents:'none',width:isBig?110:14,height:isBig?110:14,borderRadius:'50%',background:isBig?accent:fg,transform:`translate(${cursor.x-(isBig?55:7)}px,${cursor.y-(isBig?55:7)}px)`,mixBlendMode:'difference',transition:'width 0.3s,height 0.3s',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'"JetBrains Mono",monospace',fontSize:10,color:bg,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.1em' }}>
+      <div className="cursor-tracker" style={{ position:'fixed',left:0,top:0,zIndex:200,pointerEvents:'none',width:isBig?110:14,height:isBig?110:14,borderRadius:'50%',background:isBig?accent:fg,transform:`translate(${cursor.x-(isBig?55:7)}px,${cursor.y-(isBig?55:7)}px)`,mixBlendMode:'difference',transition:'width 0.3s,height 0.3s',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'"JetBrains Mono",monospace',fontSize:10,color:bg,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.1em' }}>
         {cursorLabel}
       </div>
 
@@ -858,7 +858,7 @@ function MainSite() {
       </div>
 
       {/* Top bar */}
-      <div style={{ position:'fixed',top:0,left:0,right:0,zIndex:50,display:'flex',justifyContent:'space-between',alignItems:'center',padding:'20px 32px',fontFamily:'"JetBrains Mono",monospace',fontSize:11,letterSpacing:'0.06em',textTransform:'uppercase',background:'rgba(10,10,10,0.75)',backdropFilter:'blur(8px)',borderBottom:`1px solid ${fg}11` }}>
+      <div className="top-bar" style={{ position:'fixed',top:0,left:0,right:0,zIndex:50,display:'flex',justifyContent:'space-between',alignItems:'center',padding:'20px 32px',fontFamily:'"JetBrains Mono",monospace',fontSize:11,letterSpacing:'0.06em',textTransform:'uppercase',background:'rgba(10,10,10,0.75)',backdropFilter:'blur(8px)',borderBottom:`1px solid ${fg}11` }}>
         <div style={{ display:'flex',gap:32,alignItems:'center' }}>
           <span onClick={()=>navigateTo('home')} style={{color:accent,cursor:'none'}}>● HOU.YUCHAO</span>
           <span style={{opacity:0.4}}>{t('花椰菜','BROCCOLI')}</span>
